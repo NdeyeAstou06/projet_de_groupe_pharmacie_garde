@@ -1,0 +1,76 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+    BackgroundColor #EAF2FF
+    BorderColor #2471C8
+    ArrowColor #2471C8
+}
+
+class Utilisateur {
+    - idUtilisateur : int
+    - nom : String
+    - prenom : String
+    - login : String
+    - motDePasse : String
+    - role : String
+    + sAuthentifier() : boolean
+    + seDeconnecter() : void
+}
+
+class Pharmacie {
+    - idPharmacie : int
+    - nom : String
+    - adresse : String
+    + ajouterPharmacie() : void
+    + modifierPharmacie() : void
+    + consulterPharmacie() : void
+}
+
+class Garde {
+    - idGarde : int
+    - semaine : int
+    - annee : int
+    - datePublication : Date
+    + publierGarde() : void
+    + consulterGarde() : void
+}
+
+class Medicament {
+    - idMedicament : int
+    - nom : String
+    - description : String
+    - prix : float
+    + ajouterMedicament() : void
+    + modifierMedicament() : void
+}
+
+class Categorie {
+    - idCategorie : int
+    - nom : String
+    - description : String
+    + ajouterCategorie() : void
+    + modifierCategorie() : void
+}
+
+class Stock {
+    - idStock : int
+    - quantiteDisponible : int
+    + ajouterQuantite() : void
+    + modifierQuantite() : void
+    + consulterStock() : int
+}
+
+' Associations entre les classes
+
+Utilisateur "1" -- "1..*" Pharmacie : possède
+Utilisateur "1" -- "0..*" Pharmacie : travaille dans
+Utilisateur "1" -- "0..*" Garde : publie
+Pharmacie "1" -- "0..*" Garde : concerne
+
+Categorie "1" -- "1..*" Medicament : regroupe
+
+Pharmacie "1" -- "0..*" Stock : possède
+Medicament "1" -- "0..*" Stock : est enregistré dans
+
+@enduml
