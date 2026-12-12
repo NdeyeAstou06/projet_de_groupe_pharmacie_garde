@@ -1,2 +1,2 @@
-config/
-connexion_pdo.php
+.env
+config/*.local.php

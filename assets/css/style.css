@@ -1,0 +1,37 @@
+:root {
+    --pharmacie-vert: #198754;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f6f8f7;
+}
+
+main {
+    flex: 1;
+}
+
+.hero-garde {
+    background: linear-gradient(135deg, #198754, #0f6d43);
+}
+
+.card {
+    border: 0;
+}
+
+.table-responsive {
+    background: #fff;
+    border-radius: 0.5rem;
+}
+
+@media (max-width: 576px) {
+    .hero-garde {
+        border-radius: 0.5rem;
+    }
+
+    .table {
+        min-width: 680px;
+    }
+}
