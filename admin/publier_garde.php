@@ -30,13 +30,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+$titrePage = 'Publier une garde — Administration';
 require_once __DIR__ . '/../includes/entete.php';
 ?>
-<h1 class="h3 mb-4">Publier une pharmacie de garde</h1>
-<?php if ($message): ?><div class="alert alert-success"><?= htmlspecialchars($message) ?></div><?php endif; ?>
-<?php if ($erreur): ?><div class="alert alert-danger"><?= htmlspecialchars($erreur) ?></div><?php endif; ?>
+<h1 class="h3 fw-bold mb-1">Publier une pharmacie de garde</h1>
+<p class="text-muted mb-4">Choisissez la pharmacie de garde et la période de la semaine.</p>
+<?php if ($message): ?><div class="alert alert-success" role="alert"><i class="bi bi-check-circle me-1" aria-hidden="true"></i><?= htmlspecialchars($message) ?></div><?php endif; ?>
+<?php if ($erreur): ?><div class="alert alert-danger" role="alert"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i><?= htmlspecialchars($erreur) ?></div><?php endif; ?>
 <div class="card">
-    <div class="card-body">
+    <div class="card-body p-4">
         <form method="post" class="row g-3">
             <input type="hidden" name="csrf" value="<?= htmlspecialchars(jetonCsrf()) ?>">
             <div class="col-md-6">
@@ -44,21 +46,21 @@ require_once __DIR__ . '/../includes/entete.php';
                 <select class="form-select" id="pharmacie_id" name="pharmacie_id" required>
                     <option value="">Sélectionner</option>
                     <?php foreach ($pharmacies as $pharmacie): ?>
-                        <option value="<?= (int) $pharmacie['id'] ?>"><?= htmlspecialchars($pharmacie['nom']) ?></option>
+                        <option value="<?= (int) $pharmacie['id'] ?>"<?= (int) ($_POST['pharmacie_id'] ?? 0) === (int) $pharmacie['id'] ? ' selected' : '' ?>><?= htmlspecialchars($pharmacie['nom']) ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
             <div class="col-md-3">
                 <label class="form-label" for="date_debut">Début</label>
-                <input class="form-control" id="date_debut" name="date_debut" type="date" required>
+                <input class="form-control" id="date_debut" name="date_debut" type="date" required value="<?= htmlspecialchars($_POST['date_debut'] ?? '') ?>">
             </div>
             <div class="col-md-3">
                 <label class="form-label" for="date_fin">Fin</label>
-                <input class="form-control" id="date_fin" name="date_fin" type="date" required>
+                <input class="form-control" id="date_fin" name="date_fin" type="date" required value="<?= htmlspecialchars($_POST['date_fin'] ?? '') ?>">
             </div>
-            <div class="col-12">
-                <button class="btn btn-success" type="submit">Publier</button>
-                <a class="btn btn-outline-secondary" href="tableau_bord.php">Retour</a>
+            <div class="col-12 d-flex flex-wrap gap-2">
+                <button class="btn btn-success" type="submit"><i class="bi bi-calendar2-week me-1" aria-hidden="true"></i>Publier</button>
+                <a class="btn btn-outline-secondary" href="tableau_bord.php"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Retour</a>
             </div>
         </form>
     </div>

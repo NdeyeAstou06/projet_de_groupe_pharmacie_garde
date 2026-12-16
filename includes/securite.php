@@ -13,7 +13,11 @@ function utilisateurConnecte(): bool
 function demanderConnexion(): void
 {
     if (!utilisateurConnecte()) {
-        header('Location: /connexion.php');
+        $dossier = basename(dirname(str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '')));
+        $cible = in_array($dossier, ['admin', 'proprietaire', 'agent', 'exports_CSV'], true)
+            ? '../connexion.php'
+            : 'connexion.php';
+        header('Location: ' . $cible);
         exit;
     }
 }

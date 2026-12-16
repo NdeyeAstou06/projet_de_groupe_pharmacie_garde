@@ -36,41 +36,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+$titrePage = 'Ajouter une pharmacie — Administration';
 require_once __DIR__ . '/../includes/entete.php';
 ?>
-<h1 class="h3 mb-4">Ajouter une pharmacie</h1>
-<?php if ($message): ?><div class="alert alert-success"><?= htmlspecialchars($message) ?></div><?php endif; ?>
-<?php if ($erreur): ?><div class="alert alert-danger"><?= htmlspecialchars($erreur) ?></div><?php endif; ?>
+<h1 class="h3 fw-bold mb-1">Ajouter une pharmacie</h1>
+<p class="text-muted mb-4">Enregistrez une nouvelle pharmacie de la commune et son propriétaire.</p>
+<?php if ($message): ?><div class="alert alert-success" role="alert"><i class="bi bi-check-circle me-1" aria-hidden="true"></i><?= htmlspecialchars($message) ?></div><?php endif; ?>
+<?php if ($erreur): ?><div class="alert alert-danger" role="alert"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i><?= htmlspecialchars($erreur) ?></div><?php endif; ?>
 <div class="card">
-    <div class="card-body">
+    <div class="card-body p-4">
         <form method="post" class="row g-3">
             <input type="hidden" name="csrf" value="<?= htmlspecialchars(jetonCsrf()) ?>">
             <div class="col-md-6">
                 <label class="form-label" for="nom">Nom</label>
-                <input class="form-control" id="nom" name="nom" required>
+                <input class="form-control" id="nom" name="nom" required value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>">
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="telephone">Téléphone</label>
-                <input class="form-control" id="telephone" name="telephone">
+                <input class="form-control" id="telephone" name="telephone" type="tel" value="<?= htmlspecialchars($_POST['telephone'] ?? '') ?>">
             </div>
             <div class="col-12">
                 <label class="form-label" for="adresse">Adresse</label>
-                <input class="form-control" id="adresse" name="adresse" required>
+                <input class="form-control" id="adresse" name="adresse" required value="<?= htmlspecialchars($_POST['adresse'] ?? '') ?>">
             </div>
             <div class="col-md-8">
                 <label class="form-label" for="proprietaire_id">Propriétaire</label>
                 <select class="form-select" id="proprietaire_id" name="proprietaire_id" required>
                     <option value="">Sélectionner</option>
                     <?php foreach ($proprietaires as $proprietaire): ?>
-                        <option value="<?= (int) $proprietaire['id'] ?>">
+                        <option value="<?= (int) $proprietaire['id'] ?>"<?= (int) ($_POST['proprietaire_id'] ?? 0) === (int) $proprietaire['id'] ? ' selected' : '' ?>>
                             <?= htmlspecialchars($proprietaire['prenom'] . ' ' . $proprietaire['nom'] . ' (' . $proprietaire['login'] . ')') ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
             </div>
-            <div class="col-12">
-                <button class="btn btn-success" type="submit">Ajouter</button>
-                <a class="btn btn-outline-secondary" href="tableau_bord.php">Retour</a>
+            <div class="col-12 d-flex flex-wrap gap-2">
+                <button class="btn btn-success" type="submit"><i class="bi bi-plus-circle me-1" aria-hidden="true"></i>Ajouter</button>
+                <a class="btn btn-outline-secondary" href="tableau_bord.php"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Retour</a>
             </div>
         </form>
     </div>
