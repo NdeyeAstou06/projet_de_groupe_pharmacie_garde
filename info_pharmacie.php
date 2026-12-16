@@ -10,9 +10,9 @@ if (!$id) {
 }
 $requete = $pdo->prepare(
     'SELECT p.*, u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom
-     FROM pharmacies p
-     JOIN utilisateurs u ON u.id = p.proprietaire_id
-     WHERE p.id = :id'
+    FROM pharmacies p
+    JOIN utilisateurs u ON u.id = p.proprietaire_id
+    WHERE p.id = :id'
 );
 $requete->execute(['id' => $id]);
 $pharmacie = $requete->fetch();

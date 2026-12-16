@@ -1,0 +1,40 @@
+@startuml
+title Recherche_pharmacie_de_garde
+
+actor Visiteur
+participant "interface" as Interface
+participant "Systeme" as Systeme
+participant "Base de Donnees" as BDD
+
+Visiteur -> Interface : Accede_interface_du_plateforme
+activate Interface
+
+Visiteur -> Interface : lance_une_recherche
+
+Interface -> Systeme : envoie_requete_pour_la_pharmacie_de_garde
+deactivate Interface
+activate Systeme
+
+Systeme -> BDD : demande_la_pharmacie_en_garde
+activate BDD
+
+BDD -> BDD : recherche_pharmacie_de_garde
+
+BDD --> Systeme : retoune_les_information_de_la_pharmacie
+deactivate BDD
+
+alt si auncun_pharmacie_n'est_publier
+    Systeme --> Interface : requet_non_validee
+    activate Interface
+    Interface --> Visiteur : aucun_pharcie_n'est_encore_publier
+    deactivate Interface
+
+else si une_pharcie_est_publiee
+    Systeme --> Interface : requet_validee
+    activate Interface
+    Interface --> Visiteur : affiche_les_informations_de_la_pharmacie
+    deactivate Interface
+end
+
+deactivate Systeme
+@enduml

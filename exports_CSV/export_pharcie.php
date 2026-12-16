@@ -7,8 +7,8 @@ require_once __DIR__ . '/../config/connexion_pdo.php';
 $requete = $pdo->query(
     'SELECT p.id, p.nom, p.adresse, p.telephone,
             u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom
-     FROM pharmacies p JOIN utilisateurs u ON u.id = p.proprietaire_id
-     ORDER BY p.nom'
+    FROM pharmacies p JOIN utilisateurs u ON u.id = p.proprietaire_id
+    ORDER BY p.nom'
 );
 
 header('Content-Type: text/csv; charset=UTF-8');
